@@ -239,7 +239,7 @@ func (systemSleeper) Sleep(ctx context.Context, delay time.Duration) error {
 	defer timer.Stop()
 	select {
 	case <-ctx.Done():
-		return ctx.Err()
+		return ctx.Err() //nolint:nilaway // Run documents that callers supply a non-nil ctx, which reaches here directly or through derived contexts; the I/O adapters pass context.Background().
 	case <-timer.C:
 		return nil
 	}

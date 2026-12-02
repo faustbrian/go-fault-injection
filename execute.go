@@ -64,6 +64,9 @@ func applyImmediate(ctx context.Context, sleeper Sleeper, faults []Fault, phase 
 			return context.DeadlineExceeded
 		case KindPanic:
 			panic(fault.panicValue)
+		case KindDrop, KindTruncate, KindDuplicate, KindReorder, KindCorrupt, KindShortRead,
+			KindShortWrite, KindTemporary, KindPermanent, KindReset, KindHalfClose, KindInterrupt:
+			// Data and network faults are applied by the I/O adapters.
 		}
 	}
 	return nil
@@ -102,6 +105,9 @@ func prepareDuring(
 			injected = context.DeadlineExceeded
 		case KindPanic:
 			panic(fault.panicValue)
+		case KindDrop, KindTruncate, KindDuplicate, KindReorder, KindCorrupt, KindShortRead,
+			KindShortWrite, KindTemporary, KindPermanent, KindReset, KindHalfClose, KindInterrupt:
+			// Data and network faults are applied by the I/O adapters.
 		}
 	}
 	return operationContext, cleanup, injected

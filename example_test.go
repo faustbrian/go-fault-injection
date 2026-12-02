@@ -23,7 +23,7 @@ func ExampleRun() {
 			faultinject.ErrorFault(faultinject.PhaseBefore, errUnavailable),
 		},
 	}}})
-	runtime, _ := faultinject.NewRuntime(faultinject.RuntimeConfig{
+	runtime, err := faultinject.NewRuntime(faultinject.RuntimeConfig{
 		Injector:           injector,
 		Authorizer:         faultinject.AuthorizerFunc(func(context.Context, faultinject.Metadata) bool { return true }),
 		Allowlist:          []faultinject.Boundary{faultinject.BoundaryFunction},
@@ -31,6 +31,10 @@ func ExampleRun() {
 		MaximumEvaluations: 2,
 		Auditor:            faultinject.AuditorFunc(func(faultinject.AuditEvent) {}),
 	})
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
 	operation := func(context.Context) (string, error) { return "ok", nil }
 
 	value, err := faultinject.Run(context.Background(), runtime,

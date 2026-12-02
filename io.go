@@ -156,6 +156,9 @@ func (reader *injectedReader) transform(data []byte, decision Decision) (int, er
 			if fault.phase == PhaseDuring && n != 0 {
 				return n, ErrStreamInterrupted
 			}
+		case KindError, KindLatency, KindCancel, KindDeadline, KindPanic, KindTruncate, KindShortRead,
+			KindShortWrite, KindTemporary, KindPermanent, KindReset, KindHalfClose:
+			// Other kinds are applied before the read or as phase errors.
 		}
 	}
 	return n, nil
@@ -213,6 +216,10 @@ func (writer *injectedWriter) Write(buffer []byte) (int, error) {
 					return n, err
 				}
 			}
+		case KindError, KindLatency, KindCancel, KindDeadline, KindPanic, KindDrop, KindTruncate,
+			KindReorder, KindCorrupt, KindShortRead, KindShortWrite, KindTemporary, KindPermanent,
+			KindReset, KindHalfClose:
+			// Other kinds are applied before the write or as phase errors.
 		}
 	}
 	if err := ioPhaseError(decision.faults, PhaseAfter, writer.runtime.sleeper()); err != nil {
@@ -296,6 +303,9 @@ func faultPhaseError(ctx context.Context, faults []Fault, phase Phase, sleeper S
 			return ErrConnectionReset
 		case KindHalfClose:
 			return ErrHalfClosed
+		case KindError, KindLatency, KindCancel, KindDeadline, KindPanic, KindDrop, KindTruncate,
+			KindDuplicate, KindReorder, KindCorrupt, KindShortRead, KindShortWrite, KindInterrupt:
+			// applyImmediate handled immediate kinds; the adapters apply data kinds.
 		}
 	}
 	return nil

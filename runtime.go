@@ -227,7 +227,7 @@ func (runtime *Runtime) admit(ctx context.Context, metadata Metadata) (time.Time
 
 func (runtime *Runtime) selectDecision(metadata Metadata, now time.Time) Decision {
 	outcome := AuditEvaluated
-	decision := runtime.injector.decide(metadata, func() bool {
+	decision := runtime.injector.decide(metadata, func() bool { //nolint:nilaway // both callers, Decide and injectedReader.Read (io.go), call this only after admit accepted a non-nil runtime with an injector.
 		outcome = runtime.commitAdmission()
 		return outcome == AuditEvaluated
 	})
