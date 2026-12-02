@@ -122,7 +122,7 @@ func TestFaultValidationAndAccessors(t *testing.T) {
 	errorFault := faultinject.ErrorFault(faultinject.PhaseBefore, errInjected)
 	latencyFault := faultinject.LatencyFault(faultinject.PhaseDuring, time.Second)
 	panicFault := faultinject.PanicFault(faultinject.PhaseAfter, "safe")
-	if errorFault.Error() != errInjected || latencyFault.Delay() != time.Second || panicFault.PanicValue() != "safe" {
+	if errorFault.Error() != errInjected || latencyFault.Delay() != time.Second || panicFault.PanicValue() != "safe" { //nolint:errorlint // the accessor must return the exact constructor error
 		t.Fatal("fault accessors lost constructor values")
 	}
 
