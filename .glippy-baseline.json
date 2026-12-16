@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "resource-not-closed",
+      "path": "adapter_boundaries_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "495e808a1e173303e423fee1510ad09e060700bbdaa615242036cf3463c3004b",
+      "count": 3
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "adapter_boundaries_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "924e1c21d31963f93333ff6e665d5011ad4b1556698bdb37984373edfc795d75",
+      "count": 3
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "adapter_boundaries_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "bfd6a4096affd90254d006bfa2ade3da3ce801cd4c16eed6bd806b5d76c873c8",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "adapter_boundaries_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "f028eff2bf824b5849d9d0c14526555d6204ed710cb2dcd7cfb7aca81b827ee5",
+      "count": 1
+    },
+    {
+      "rule_id": "context-grows-in-loop",
+      "path": "execute.go",
+      "message_key": "context-grows-in-loop",
+      "source_fingerprint": "d4636deab1588c3ed7cf710dd971d1141d4247ebaa86a79f3a43ccc37ea861a1",
+      "count": 2
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "filesystem.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "5f56a3af3640bc6701e348ec4f461e6f273a629ac019d772497a1c5c22b57045",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "net.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "466a19e991874bb8196b005782f09deee8aa20d2036dfe880eeb0517c22b3b3b",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "net_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "c923ded09c01c32c94c81d09217c94c7fd396daa78491feaf3dd20a298d3559e",
+      "count": 2
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "runtime_application_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "dd0f3fe31c355c9f75cd8f09f88ec96275c947c18eb9ebcb77aab16eb1268c3e",
+      "count": 1
+    }
+  ]
+}
