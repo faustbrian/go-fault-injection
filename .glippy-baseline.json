@@ -37,11 +37,60 @@
       "count": 2
     },
     {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "execute.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "498550fda9cb31ca9c3ea62d7e7bdeb2af1f4c81546b73bb6800914f1d15bf94",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "execute.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "ad265717a330d3613ac39adf5fc1ad8cd5f58713a4cce496de43dec619e111d4",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "filesystem.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "a1a9d5dd70893cbbd841a57fad5e1490737259784f61a554b45651e14d19ad36",
+      "count": 4
+    },
+    {
       "rule_id": "resource-not-closed",
       "path": "filesystem.go",
       "message_key": "resource-not-closed",
       "source_fingerprint": "5f56a3af3640bc6701e348ec4f461e6f273a629ac019d772497a1c5c22b57045",
       "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "io.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "2c3218ee1fcebcd7f62ca2b4266c4ae41cdc0d688feb5180960319ba27b4c993",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "io.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "bb440b4fc28538dc5be900db2cbed9e101d5cd5733f640624a5cbf90d7b4e4e7",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "io.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "c6e536d05a33ef7041fe0515f6d581178d6f855fa2516a3ea4d7ff6944db9b72",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "net.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "e4f15aeb2cd05afb0e4eea293f71d5e9a33c3ae360d5865b434ed9d5659523d7",
+      "count": 4
     },
     {
       "rule_id": "resource-not-closed",
@@ -62,6 +111,13 @@
       "path": "runtime_application_test.go",
       "message_key": "resource-not-closed",
       "source_fingerprint": "dd0f3fe31c355c9f75cd8f09f88ec96275c947c18eb9ebcb77aab16eb1268c3e",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "schedule.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "c97593f0a7a53e7e63d2f6128a3876821f1a4144dddb800a778b1ca2983ab74b",
       "count": 1
     }
   ]
