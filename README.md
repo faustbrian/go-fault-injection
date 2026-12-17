@@ -16,10 +16,6 @@ worker, unbounded history, or remote control surface.
 It is not a mocking framework, production chaos control plane, Kubernetes
 operator, broker simulator, or substitute for a real network proxy.
 
-Browse the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [resilience family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection)
-to compare focused policies and composition boundaries.
-
 The v1.0.0 artifact declares Go 1.26.6. The v2 API requires Go 1.27.0
 or newer. Check [published releases](https://github.com/faustbrian/go-fault-injection/releases)
 for available versions; source on `main` is not a published artifact.
@@ -197,20 +193,15 @@ test-scoped leak detector. See [extension guidance](docs/extension.md).
 From the repository root:
 
 ```sh
-make inventory
-make check
-make ci
-make check-full
+scripts/check.sh
 ```
 
-Ordinary checks use the published tool pinned in `.golib.yaml`, deterministic
-golden schedules, adapter contracts, security checks and a targeted exact-budget/
-bounded-selection race. Base-free checks run fuzz seeds; changed-source CI
-selects active smoke. Full checks retain the original fuzz/benchmark campaigns,
-mutation, API, documentation and release boundaries. No services or test tags
+`scripts/check.sh` runs the same checks as CI: `go vet`, race-enabled tests,
+glippy, govulncheck and gosec for every module. CI also runs a 10,000-iteration
+fuzz smoke for each fuzz target and the API check. No services or test tags
 are declared, and nested comparison/resilience modules remain intentional.
 See [contributor verification](CONTRIBUTING.md#verification) for standalone
-tests, tool installation, private-cache sessions and explicit release rehearsal.
+tests and private-cache sessions.
 
 ## References
 
